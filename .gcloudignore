@@ -1,0 +1,27 @@
+.git/
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.next/cache/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+
+# Exclude large non-runtime files so upload stays well under 250 MiB
+webapp/node_modules/
+webapp/src/
+docs/
+tests/
+notebooks/
+data/
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.npz

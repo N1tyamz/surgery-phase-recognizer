@@ -8,22 +8,31 @@
 
 **Production-ready PyTorch multi-task system for surgical phase recognition and tool presence detection on Cholec80, paired with an interactive Liquid Glass React + FastAPI web studio.**
 
-[![arXiv:1602.03012](https://img.shields.io/badge/arXiv-1602.03012-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/1602.03012)
-[![Dataset: Cholec80](https://img.shields.io/badge/Dataset-Cholec80-0284c7?style=for-the-badge)](http://camma.u-strasbg.fr/datasets)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
-[![React](https://img.shields.io/badge/React-19-0ea5e9?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Colab Ready](https://img.shields.io/badge/Google%20Colab-GPU%20Ready-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](notebooks/colab_quickstart.ipynb)
-
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
-[![Motion](https://img.shields.io/badge/Motion-motion%2Freact-06b6d4?style=flat-square)](https://github.com/motiondivision/motion)
-[![Lottie Web](https://img.shields.io/badge/Lottie-airbnb%2Flottie--web-00D1B2?style=flat-square)](https://github.com/airbnb/lottie-web)
-[![Devices](https://img.shields.io/badge/Compute-CUDA%20%7C%20MPS%20%7C%20CPU-34d399?style=flat-square)](#installation)
-[![GitHub Stars](https://img.shields.io/github/stars/N1tyamz/surgery-phase-recognizer?style=flat-square&color=38bdf8)](https://github.com/N1tyamz/surgery-phase-recognizer/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/N1tyamz/surgery-phase-recognizer?style=flat-square&color=2dd4bf)](https://github.com/N1tyamz/surgery-phase-recognizer/issues)
+<p>
+  <a href="https://endonet-studio.cloud.run"><img src="docs/assets/badges/live-demo.svg" alt="Live Demo: endonet-studio.cloud.run" height="28" /></a>
+</p>
 
 <p>
+  <a href="https://arxiv.org/abs/1602.03012"><img src="docs/assets/badges/arxiv.svg" alt="arXiv 1602.03012" height="28" /></a>
+  <a href="http://camma.u-strasbg.fr/datasets"><img src="docs/assets/badges/dataset.svg" alt="Dataset: Cholec80" height="28" /></a>
+  <a href="https://pytorch.org"><img src="docs/assets/badges/pytorch.svg" alt="PyTorch 2.1+" height="28" /></a>
+  <a href="https://react.dev"><img src="docs/assets/badges/react.svg" alt="React 19" height="28" /></a>
+  <a href="https://www.typescriptlang.org"><img src="docs/assets/badges/typescript.svg" alt="TypeScript 5" height="28" /></a>
+  <a href="https://fastapi.tiangolo.com"><img src="docs/assets/badges/fastapi.svg" alt="FastAPI 0.115+" height="28" /></a>
+  <a href="notebooks/colab_quickstart.ipynb"><img src="docs/assets/badges/colab.svg" alt="Google Colab GPU Ready" height="28" /></a>
+</p>
+
+<p>
+  <a href="https://www.python.org"><img src="docs/assets/badges/python.svg" alt="Python 3.10+" height="22" /></a>
+  <a href="https://github.com/motiondivision/motion"><img src="docs/assets/badges/motion.svg" alt="Motion: motion/react" height="22" /></a>
+  <a href="https://github.com/airbnb/lottie-web"><img src="docs/assets/badges/lottie.svg" alt="Lottie: lottie-web" height="22" /></a>
+  <a href="#installation"><img src="docs/assets/badges/compute.svg" alt="Compute: CUDA, MPS, CPU" height="22" /></a>
+  <a href="#-architecture"><img src="docs/assets/badges/temporal.svg" alt="Temporal: BiLSTM and HMM" height="22" /></a>
+  <a href="#-citation"><img src="docs/assets/badges/license.svg" alt="Use: Research and Edu" height="22" /></a>
+</p>
+
+<p>
+  <a href="https://endonet-studio.cloud.run"><strong>Live Demo</strong></a> •
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-architecture">Architecture</a> •
   <a href="#-dataset--taxonomy">Dataset &amp; Data</a> •
@@ -116,13 +125,13 @@ This project targets the **Cholec80** dataset curated by the **CAMMA Research Gr
 ### 7 Surgical Phases
 | ID | Phase | Color | Clinical Description |
 | :-: | :--- | :-: | :--- |
-| `0` | `Preparation` | ![#5B8FC9](https://img.shields.io/badge/-%20-5B8FC9?style=flat-square) | Trocar placement, camera calibration, and liver exposure |
-| `1` | `CalotTriangleDissection` | ![#F29B44](https://img.shields.io/badge/-%20-F29B44?style=flat-square) | Dissection of Calot's triangle to expose cystic duct & artery |
-| `2` | `ClippingCutting` | ![#E66465](https://img.shields.io/badge/-%20-E66465?style=flat-square) | Clipping and transection of the cystic duct and artery |
-| `3` | `GallbladderDissection` | ![#52B8AE](https://img.shields.io/badge/-%20-52B8AE?style=flat-square) | Detaching the gallbladder from the hepatic bed |
-| `4` | `GallbladderPackaging` | ![#56B870](https://img.shields.io/badge/-%20-56B870?style=flat-square) | Placing the resected gallbladder into a specimen retrieval bag |
-| `5` | `CleaningCoagulation` | ![#E6C84F](https://img.shields.io/badge/-%20-E6C84F?style=flat-square) | Irrigation, suction, and hemostatic coagulation |
-| `6` | `GallbladderRetraction` | ![#94A3B8](https://img.shields.io/badge/-%20-94A3B8?style=flat-square) | Extracting the specimen bag through the umbilical port |
+| `0` | `Preparation` | <img src="docs/assets/badges/swatch-p0.svg" alt="#5B8FC9" /> | Trocar placement, camera calibration, and liver exposure |
+| `1` | `CalotTriangleDissection` | <img src="docs/assets/badges/swatch-p1.svg" alt="#F29B44" /> | Dissection of Calot's triangle to expose cystic duct & artery |
+| `2` | `ClippingCutting` | <img src="docs/assets/badges/swatch-p2.svg" alt="#E66465" /> | Clipping and transection of the cystic duct and artery |
+| `3` | `GallbladderDissection` | <img src="docs/assets/badges/swatch-p3.svg" alt="#52B8AE" /> | Detaching the gallbladder from the hepatic bed |
+| `4` | `GallbladderPackaging` | <img src="docs/assets/badges/swatch-p4.svg" alt="#56B870" /> | Placing the resected gallbladder into a specimen retrieval bag |
+| `5` | `CleaningCoagulation` | <img src="docs/assets/badges/swatch-p5.svg" alt="#E6C84F" /> | Irrigation, suction, and hemostatic coagulation |
+| `6` | `GallbladderRetraction` | <img src="docs/assets/badges/swatch-p6.svg" alt="#94A3B8" /> | Extracting the specimen bag through the umbilical port |
 
 ### 7 Binary Tool Labels
 `Grasper` · `Bipolar` · `Hook` · `Scissors` · `Clipper` · `Irrigator` · `SpecimenBag`
@@ -282,7 +291,9 @@ python src/inference.py \
 
 ## 🖥 Liquid Glass Web Studio
 
-Launch the full-stack studio (React frontend served via FastAPI):
+> **Live Demo:** **[endonet-studio.cloud.run](https://endonet-studio.cloud.run)** *(also available via [Cloud Run default URL](https://surgery-phase-recognizer-109339326499.asia-south1.run.app))*
+
+Launch the full-stack studio locally (React frontend served via FastAPI):
 
 ```bash
 # Build frontend
@@ -293,7 +304,7 @@ pip install -r webapp/requirements-web.txt
 python webapp/server.py
 ```
 
-Then visit `http://localhost:8000`. All views work immediately in **Demo Mode** without Cholec80, and seamlessly unlock live extraction, training, evaluation, and video upload inference once your dataset and checkpoints are present.
+Then visit `http://localhost:8080` (configurable via the `PORT` environment variable). All views work immediately in **Demo Mode** without Cholec80, and seamlessly unlock live extraction, training, evaluation, and video upload inference once your dataset and checkpoints are present.
 
 ---
 
