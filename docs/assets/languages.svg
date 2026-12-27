@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="72" viewBox="0 0 840 72" role="img" aria-label="Language breakdown: Python 49.2%, TypeScript 38.0%, CSS 10.7%, Jupyter Notebook 1.7%, HTML 0.3%">
+  <style>
+    .bg { fill: #0d1520; stroke: rgba(255,255,255,0.12); stroke-width: 1; }
+    .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #e2e8f0; font-weight: 600; }
+    .pct { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #94a3b8; }
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="71" rx="12" class="bg"/>
+  <clipPath id="bar-clip">
+    <rect x="18" y="16" width="804" height="12" rx="6"/>
+  </clipPath>
+  <g clip-path="url(#bar-clip)">
+    <!-- Python 49.21% -> 395.6 -->
+    <rect x="18" y="16" width="396" height="12" fill="#3572A5"/>
+    <!-- TypeScript 38.01% -> 305.6 -->
+    <rect x="414" y="16" width="306" height="12" fill="#3178C6"/>
+    <!-- CSS 10.74% -> 86.4 -->
+    <rect x="720" y="16" width="86" height="12" fill="#38BDF8"/>
+    <!-- Jupyter Notebook 1.69% -> 13.6 -->
+    <rect x="806" y="16" width="13.5" height="12" fill="#DA5B0B"/>
+    <!-- HTML 0.34% -> 2.7 -->
+    <rect x="819.5" y="16" width="3" height="12" fill="#E34C26"/>
+  </g>
+
+  <circle cx="24" cy="49" r="5" fill="#3572A5"/>
+  <text x="35" y="53" class="lbl">Python</text>
+  <text x="82" y="53" class="pct">49.2%</text>
+
+  <circle cx="152" cy="49" r="5" fill="#3178C6"/>
+  <text x="163" y="53" class="lbl">TypeScript</text>
+  <text x="232" y="53" class="pct">38.0%</text>
+
+  <circle cx="304" cy="49" r="5" fill="#38BDF8"/>
+  <text x="315" y="53" class="lbl">CSS</text>
+  <text x="346" y="53" class="pct">10.7%</text>
+
+  <circle cx="418" cy="49" r="5" fill="#DA5B0B"/>
+  <text x="429" y="53" class="lbl">Jupyter Notebook</text>
+  <text x="541" y="53" class="pct">1.7%</text>
+
+  <circle cx="606" cy="49" r="5" fill="#E34C26"/>
+  <text x="617" y="53" class="lbl">HTML</text>
+  <text x="656" y="53" class="pct">0.3%</text>
+</svg>
