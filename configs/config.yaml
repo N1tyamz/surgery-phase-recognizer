@@ -1,0 +1,89 @@
+# EndoNet / Cholec80 Configuration
+# Reference: Twinanda et al., 2016 (arXiv:1602.03012)
+
+dataset:
+  root_dir: "data/cholec80"
+  videos_dir: "data/cholec80/videos"
+  frames_dir: "data/cholec80/frames"
+  phase_dir: "data/cholec80/phase_annotations"
+  tool_dir: "data/cholec80/tool_annotations"
+  # Official Cholec80 split (inclusive ranges): 1-40 train, 41-80 test
+  train_videos: [1, 40]
+  val_videos: []            # optional explicit range e.g. [33, 40]; if empty, split from train_videos using val_split_ratio
+  val_split_ratio: 0.2      # video-level split from train_videos when val_videos is empty (set 0.0 to train on all 1-40)
+  test_videos: [41, 80]
+  fps: 1
+  orig_fps: 25
+  image_size: 224
+
+model:
+  backbone: "resnet50"      # options: "alexnet" (original EndoNet) or "resnet50"
+  pretrained: true
+  num_phases: 7
+  num_tools: 7
+  dropout: 0.5
+  phase_concat: "sigmoid"   # options: "sigmoid" ([f, sigmoid(tool_logits)]) or "logits" ([f, tool_logits])
+
+temporal:
+  enabled: false
+  type: "bilstm"            # options: "bilstm", "lstm"
+  hidden_size: 256
+  num_layers: 2
+  dropout: 0.3
+  use_tool_probs: true      # concatenate sigmoid(tool_logits) with visual features before RNN
+  epochs: 25
+  batch_size: 4             # number of videos per batch
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  feature_cache_dir: "outputs/features"
+  hmm_alpha: 1.0            # Laplace smoothing strength for HMM transitions
+  hmm_prior_weight: 0.0     # optional Bayes prior adjustment: log P(y|x) - w * log P(y)
+  hmm_enforce_forward: false # if true, downweights backward phase transitions strongly
+  hmm_backward_penalty: 0.01 # multiplier on backward transitions when hmm_enforce_forward is true
+
+training:
+  epochs: 20
+  batch_size: 32
+  optimizer: "adamw"        # options: "adamw", "sgd"
+  learning_rate: 0.0001
+  momentum: 0.9             # used when optimizer is "sgd"
+  weight_decay: 0.0001
+  scheduler: "cosine"       # options: "cosine", "step", "none"
+  step_size: 7              # used when scheduler is "step"
+  gamma: 0.1                # used when scheduler is "step"
+  grad_clip: 1.0
+  lambda_phase: 1.0
+  lambda_tool: 1.0
+  use_class_weights: false  # inverse-frequency weights for imbalanced phases
+  use_pos_weight: false     # positive class weights for imbalanced tools
+  label_smoothing: 0.0
+  use_amp: true             # automatically enabled only on CUDA
+  num_workers: 4
+  checkpoint_dir: "checkpoints"
+  output_dir: "outputs"
+  best_metric: "val_f1"     # options: "val_f1", "val_acc", "val_jaccard", "val_loss"
+  seed: 42
+
+evaluation:
+  tool_threshold: 0.5
+  timeline_video_id: null   # if null, plots the first available video in the test split
+  output_dir: "outputs"
+
+phases:
+  - "Preparation"
+  - "CalotTriangleDissection"
+  - "ClippingCutting"
+  - "GallbladderDissection"
+  - "GallbladderPackaging"
+  - "CleaningCoagulation"
+  - "GallbladderRetraction"
+
+tools:
+  - "Grasper"
+  - "Bipolar"
+  - "Hook"
+  - "Scissors"
+  - "Clipper"
+  - "Irrigator"
+  - "SpecimenBag"

@@ -1,0 +1,23 @@
+# Data & Outputs
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.npz
+
+# Web App
+webapp/node_modules/
+webapp/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+.ipynb_checkpoints/
